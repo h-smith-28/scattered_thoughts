@@ -1,10 +1,14 @@
 
 using System.Collections.Generic;
+using UnityEditor.UI;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class s_RhythmMinigame : MonoBehaviour
 {
+    public int uses = 1;
+
     [Header("Arrow Settings")]
     public s_RhythmArrow arrowPrefab;
     public RectTransform arrowParent;
@@ -201,6 +205,12 @@ public class s_RhythmMinigame : MonoBehaviour
         {
             Debug.Log("Succeeded rhythm minigame");
             FindFirstObjectByType<s_GameStates>().AdjustStress(-stressLostOnSuccess);
+            uses--;
+            if(uses <= 0)
+            {
+                owner.enabled = false;
+                enabled = false;
+            }
         }
         else
         {

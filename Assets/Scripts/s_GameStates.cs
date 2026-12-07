@@ -11,6 +11,7 @@ public class s_GameStates : MonoBehaviour
 
     public float timeMinutes = 1;
     public float timeHour = 8;
+    private bool isPM = false;
 
     void Start()
     {
@@ -28,7 +29,8 @@ public class s_GameStates : MonoBehaviour
 
         if (stressLevel >= 80)
         {
-            EndGameState();
+            timeHour += 2;
+            stressLevel = 0;
         }
 
         if(stressLevel >= 60)
@@ -42,8 +44,16 @@ public class s_GameStates : MonoBehaviour
             timeHour++;
             timeMinutes = 0.0f;
         }
-        if(timeHour >=13)
-            timeHour = 1;
+        if(timeHour >= 13)
+        {
+            timeHour = timeHour % 12;
+            isPM = true;
+        }
+        if(timeHour >= 8 && isPM)
+        {
+            EndGameState();
+        }
+        
     }
 
     void EndGameState()

@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class s_RotationMinigame : MonoBehaviour
 {
+    public int uses = 1;
+
     // Angles per second
     public float rotationSpeed;
     // Degrees of circle covered in success zone, so 90 gives success zone equal to half of circle
@@ -85,6 +87,12 @@ public class s_RotationMinigame : MonoBehaviour
             //tbd
             Debug.Log("Succeeded rotation qte");
             FindAnyObjectByType<s_GameStates>().AdjustStress(-stressLostOnSuccess);
+            uses--;
+            if(uses <= 0)
+            {
+                owner.enabled = false;
+                enabled = false;
+            }
         }
         else
         {
