@@ -17,6 +17,7 @@ public class s_GameStates : MonoBehaviour
     public float timeMinutes = 1;
     public float timeHour = 8;
     private bool isPM = false;
+    private bool playingHeartbeat = false;
 
     void Start()
     {
@@ -39,9 +40,22 @@ public class s_GameStates : MonoBehaviour
             StartCoroutine(FadeSequence());
         }
 
+        
         if(stressLevel >= 60)
         {
-            heartbeatSFX.Play();
+            if (!playingHeartbeat)
+            {
+                heartbeatSFX.Play();
+                playingHeartbeat = true;
+            }
+        }
+        if (stressLevel < 60)
+        {
+            if (playingHeartbeat)
+            {
+                heartbeatSFX.Stop();
+                playingHeartbeat = false;
+            }
         }
 
         timeMinutes += Time.deltaTime;
