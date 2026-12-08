@@ -10,6 +10,7 @@ public class s_PhoneController : MonoBehaviour
     public TMP_Text timeUIMins;
     public TMP_Text timeUIHours;
     public Image crosshairRef;
+    public s_CameraShake cameraShake;
     
 
     private bool inUse = false;
@@ -54,6 +55,7 @@ public class s_PhoneController : MonoBehaviour
         if (inUse && stressToGain)
         {
             gameStatesScript.AdjustStress(stressAmount);
+            cameraShake.Shake(0.2f, 0.05f);
             stressToGain = false;
         }
     }

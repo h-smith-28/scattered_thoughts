@@ -27,6 +27,7 @@ public class s_RhythmMinigame : MonoBehaviour
     public int requiredSuccesses = 10;
     public float stressGainedOnFail = 10f;
     public float stressLostOnSuccess = 10f;
+    private float screenShake;
 
     private List<s_RhythmArrow> activeArrows =
         new List<s_RhythmArrow>();
@@ -130,16 +131,16 @@ public class s_RhythmMinigame : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
             TryHitArrow(ArrowDirection.Up);
 
-        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame|| Keyboard.current.sKey.wasPressedThisFrame)
             TryHitArrow(ArrowDirection.Down);
 
-        if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
+        if (Keyboard.current.leftArrowKey.wasPressedThisFrame || Keyboard.current.aKey.wasPressedThisFrame)
             TryHitArrow(ArrowDirection.Left);
 
-        if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
+        if (Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.dKey.wasPressedThisFrame)
             TryHitArrow(ArrowDirection.Right);
     }
 
@@ -211,11 +212,13 @@ public class s_RhythmMinigame : MonoBehaviour
                 owner.enabled = false;
                 enabled = false;
             }
+            screenShake = 0.0f;
         }
         else
         {
             FindFirstObjectByType<s_GameStates>().AdjustStress(stressGainedOnFail);
             Debug.Log("Failed rhythm minigame");
+            screenShake = 0.05f;
         }
 
         gameStarted = false;
@@ -229,6 +232,6 @@ public class s_RhythmMinigame : MonoBehaviour
         activeArrows.Clear();
 
         canvas.SetActive(false);
-        owner.Exit();
+        owner.Exit(screenShake);
     }
 }

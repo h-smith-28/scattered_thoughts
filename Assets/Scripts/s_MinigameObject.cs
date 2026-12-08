@@ -12,6 +12,7 @@ public class s_MinigameObject : MonoBehaviour
     public Image crosshairRef;
     public Material pixelShader;
     public float rotationOffset = 0.0f;
+    public s_CameraShake cameraShake;
 
     s_PlayerMovement playerMovement;
     s_PlayerCamera playerCamera;
@@ -50,16 +51,16 @@ public class s_MinigameObject : MonoBehaviour
 
 
         StartCoroutine(MoveCamera(viewPoint.position, viewPoint.rotation * Quaternion.Euler(0f, rotationOffset, 0f),
-            () =>PlayGame(true)));
+            () =>PlayGame(true), 0.0f));
     }
 
     void Update()
     {
         if (inUse && !moving && Keyboard.current.escapeKey.wasPressedThisFrame)
-            Exit();
+            Exit(0.0f);
     }
 
-    public void Exit()
+    public void Exit(float screenShakeMagnitude)
     {
         inUse = false;
         Transform parent = cam.parent;
@@ -71,7 +72,7 @@ public class s_MinigameObject : MonoBehaviour
 
         StartCoroutine(MoveCamera(parent.TransformPoint(savedLocalPos),
             parent.rotation * savedLocalRot,
-            () => SetPlayerControls(true)));
+            () => SetPlayerControls(true), screenShakeMagnitude));
     }
 
 
@@ -86,11 +87,14 @@ public class s_MinigameObject : MonoBehaviour
         }
     }
 
-    IEnumerator MoveCamera(Vector3 toPos, Quaternion toRot, Action onDone)
+    IEnumerator MoveCamera(Vector3 toPos, Quaternion toRot, Action onDone, float screenShakeMagnitude)
     {
         moving = true;
         Vector3 fromPos = cam.position;
         Quaternion fromRot = cam.rotation;
+
+        cameraShake.Shake(0.2f, screenShakeMagnitude);
+        yield return new WaitForSeconds(0.2f);
 
         for (float t = 0f; t < 1f; t += Time.deltaTime / blendTime)
         {

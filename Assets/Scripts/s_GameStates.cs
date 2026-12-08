@@ -9,6 +9,7 @@ public class s_GameStates : MonoBehaviour
     s_GameMenus gameMenus;
     public Text stressNum;
     public AudioSource heartbeatSFX;
+    public s_CameraShake cameraShake;
 
     public Image blackFadeScreen;
     public float fadeDuration = 1f;

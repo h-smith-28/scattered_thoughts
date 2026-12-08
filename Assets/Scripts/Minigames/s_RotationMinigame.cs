@@ -14,6 +14,7 @@ public class s_RotationMinigame : MonoBehaviour
     public float successZoneSize;
     public float successCountNeeded;
     private float currentSuccesses;
+    private float screenShake;
 
     private bool gameStarted;
 
@@ -93,15 +94,17 @@ public class s_RotationMinigame : MonoBehaviour
                 owner.enabled = false;
                 enabled = false;
             }
+            screenShake = 0.0f;
         }
         else
         {
             FindAnyObjectByType<s_GameStates>().AdjustStress(stressGainedOnFail);
             Debug.Log("Failed rotation qte");
+            screenShake = 0.05f;
         }
         microwaveSFX.Stop();
         canvas.SetActive(false);
-        owner.Exit();
+        owner.Exit(screenShake);
         gameStarted = false;
     }
 }

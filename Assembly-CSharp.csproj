@@ -63,6 +63,7 @@
     <Compile Include="Assets\Scripts\s_QuitGame.cs" />
     <Compile Include="Assets\Scripts\s_Captcha.cs" />
     <Compile Include="Assets\Scripts\s_MinigameObject.cs" />
+    <Compile Include="Assets\Scripts\s_CameraShake.cs" />
     <Compile Include="Assets\Scripts\s_ComputerStation.cs" />
     <Compile Include="Assets\Visual Effects\InteractionFeedback\s_InteractionFeedback.cs" />
     <Compile Include="Assets\Scripts\PlayerController\s_PlayerMovement.cs" />
