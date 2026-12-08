@@ -8005,7 +8005,7 @@ MonoBehaviour:
   startStress: 6
   maxStress: 50
   maxRadius: 0.71
-  minRadius: 0.28
+  minRadius: 0.5
   shrinkSpeed: 1.2
   recoverSpeed: 25
 --- !u!1001 &2055932156

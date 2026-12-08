@@ -31,7 +31,7 @@ public class s_GameStates : MonoBehaviour
             stressNum.text = Mathf.Round(stressLevel).ToString();
         }
 
-        if (stressLevel >= 10)
+        if (stressLevel >= 80)
         {
             timeHour += 2;
             stressLevel = 0;
