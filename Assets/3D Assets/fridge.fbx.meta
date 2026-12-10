@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: aiStandardSurface7
-    second: {fileID: 2100000, guid: b07c6e04571b48445872156a9e6548ab, type: 2}
+    second: {fileID: 2100000, guid: f2343690d6f6d144baf6f43fa41b926f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
