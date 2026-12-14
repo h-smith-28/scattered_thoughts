@@ -12,6 +12,7 @@ public class s_StickyNoteController : MonoBehaviour
 
     [SerializeField]
     private Rigidbody rb;
+    public AudioSource stickySFX;
 
     void OnTriggerEnter(Collider other)
     {
@@ -31,6 +32,7 @@ public class s_StickyNoteController : MonoBehaviour
         {
             //Debug.Log("Unsticking");
             rb.constraints = RigidbodyConstraints.None;
+            stickySFX.Play();
             //rb.useGravity = true;
         }
     }

@@ -11,7 +11,8 @@ public class s_PhoneController : MonoBehaviour
     public TMP_Text timeUIHours;
     public Image crosshairRef;
     public s_CameraShake cameraShake;
-    
+    public AudioSource notificationSFX;
+
 
     private bool inUse = false;
     private bool stressToGain = false;
@@ -68,6 +69,7 @@ public class s_PhoneController : MonoBehaviour
             waitingForResponse = false;
             responseTimer = 0.0f;
             mMessage1.SetActive(true);
+            notificationSFX.Play();
         }
         if(textStage == 3 && responseTimer >= 5)
         {
@@ -77,6 +79,7 @@ public class s_PhoneController : MonoBehaviour
             mMessage2.SetActive(true);
             stressAmount = 30;
             stressToGain = true;
+            notificationSFX.Play();
         }
         if(textStage == 5 && responseTimer >= 20)
         {
@@ -86,6 +89,7 @@ public class s_PhoneController : MonoBehaviour
             mMessage3.SetActive(true);
             stressAmount = 30;
             stressToGain = true;
+            notificationSFX.Play();
         }
     }
 
