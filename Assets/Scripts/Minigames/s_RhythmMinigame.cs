@@ -144,10 +144,11 @@ public class s_RhythmMinigame : MonoBehaviour
             TryHitArrow(ArrowDirection.Right);
     }
 
+    
     private void TryHitArrow(ArrowDirection direction)
     {
         s_RhythmArrow closestArrow = null;
-        float closestProgress = -1f;
+        float closestProgress = float.MaxValue;
 
         foreach (s_RhythmArrow arrow in activeArrows)
         {
@@ -157,12 +158,13 @@ public class s_RhythmMinigame : MonoBehaviour
             if (arrow.direction != direction)
                 continue;
 
-            if (arrow.Progress >= 1f - hitWindow &&
-                arrow.Progress <= 1f)
+            float distanceFromCenter = Mathf.Abs(arrow.Progress - 1f);
+
+            if (distanceFromCenter <= hitWindow)
             {
-                if (arrow.Progress > closestProgress)
+                if (distanceFromCenter < closestProgress)
                 {
-                    closestProgress = arrow.Progress;
+                    closestProgress = distanceFromCenter;
                     closestArrow = arrow;
                 }
             }
@@ -184,6 +186,7 @@ public class s_RhythmMinigame : MonoBehaviour
             }
         }
     }
+
 
     public void MissArrow(s_RhythmArrow arrow)
     {

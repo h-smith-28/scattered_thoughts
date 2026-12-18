@@ -22,6 +22,9 @@ public class s_GameStates : MonoBehaviour
     void Start()
     {
         gameMenus = FindAnyObjectByType<s_GameMenus>();
+        s_MonologueManager.Instance.ShowMonologue(
+            "Lots to do today. Thankfully I wrote that todo list on my phone. Now I just need to not have a panic attack."
+        );
     }
 
     void Update()

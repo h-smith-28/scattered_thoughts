@@ -29,7 +29,11 @@ public class s_InsuranceWebsite : MonoBehaviour
 
     public void SubmitPassword()
     {
-        if (passwordInput.text == password) NextPage();
+        if (passwordInput.text == password)
+        {
+          NextPage();  
+          s_MonologueManager.Instance.ShowMonologue("Shoot, I don't remember this at all. I guess I can text my mom");
+        } 
         else errorMessage.SetActive(true);
         
     }

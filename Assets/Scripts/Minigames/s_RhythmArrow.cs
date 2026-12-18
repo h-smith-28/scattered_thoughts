@@ -70,12 +70,11 @@ public class s_RhythmArrow : MonoBehaviour
         Progress += Time.deltaTime / moveDuration;
 
         rectTransform.anchoredPosition =
-            Vector2.Lerp(startPosition, targetPosition, Progress);
+            Vector2.LerpUnclamped(startPosition, targetPosition, Progress);
 
-        if (Progress >= 1f)
+        if (Progress >= 1f + s_RhythmMinigame.Instance.hitWindow)
         {
             IsFinished = true;
-
             s_RhythmMinigame.Instance.MissArrow(this);
         }
     }
