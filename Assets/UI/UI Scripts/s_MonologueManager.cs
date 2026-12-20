@@ -21,6 +21,7 @@ public class s_MonologueManager : MonoBehaviour
     {
         Instance = this;
         panel.alpha = 0;
+        panel.blocksRaycasts = false;   // display-only; don't eat clicks meant for UI underneath (e.g. captcha Verify)
     }
 
     public void ShowMonologue(string message)
